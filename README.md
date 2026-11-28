@@ -51,6 +51,7 @@
 * [Лопуховые заросли квантового мира](https://yababay.github.io/zateyki/lopushki/)
 * [Кручу, верчу, запутать хочу](https://yababay.github.io/zateyki/zvezdnaya-yaichnitsa/)
 * [Выкупить за бусики](https://yababay.github.io/zateyki/busiki/)
+* [Практикующие эллипсы](https://yababay.github.io/zateyki/ellipses-in-practice/)
 
 ### Краткая история логики:
 
