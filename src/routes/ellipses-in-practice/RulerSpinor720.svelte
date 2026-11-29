@@ -17,46 +17,32 @@
 	const START_DEG = 15;
 
 	// Этапы:
-	// 0: старт (+15° вверху справа, липучка снизу)
-	// 1: 1-й виток против ЧС до перехлёста (+15° -> +200°)
-	// 2: 1-й виток против ЧС почти до круга (+200° -> +345°, т.е. -15° снизу справа, красная поверх синей)
-	// 3: переворот планки на 180° липучкой вверх (карандаш остаётся на -15° снизу справа, перехлёст исчезает!)
-	// 4: 2-й виток ПО часовой стрелке (-15° -> -345°, т.е. +15° вверху справа; перехлёст вверху, синяя поверх красной!)
-	// 5: второй переворот планки в том же направлении на 180° (итого 360° планки, возврат липучкой вниз без перехлёста)
+	// 0: старт
+	// 1: 1-й виток против ЧС до перехлёста (0° -> 185°)
+	// 2: 1-й виток против ЧС почти до круга (185° -> 330°, красная поверх синей)
+	// 3: переворот планки на 180° липучкой вверх (карандаш остаётся на 330° снизу справа, перекрестие сохраняется)
+	// 4: 2-й виток ПРОТИВ часовой стрелки (+330°, итого 720°): вверху нити распрямляются, у левого края синяя ложится поверх красной!
+	// 5: второй переворот планки на 180° (итого 360° планки, возврат липучкой вниз)
 	let currentStep = $state(0);
-	let lap1Progress = $state(0); // 0 .. 330° (путь на 1-м витке против ЧС)
+	let lap1Progress = $state(0); // 0 .. 330°
 	let flipProgress = $state(0); // 0 -> 1 (180°), 1 -> 2 (360°)
-	let lap2Progress = $state(0); // 0 .. 330° (путь на 2-м витке по ЧС)
+	let lap2Progress = $state(0); // 0 .. 330°
 	let isAnimating = $state(false);
+	let isLooping = $state(false); // бесконечный режим по кнопке Пуск/Пауза
 	let animId = null;
 
 	let geo = $derived.by(() => {
 		const flipCos = Math.cos(flipProgress * Math.PI);
 		const isFlipped = flipCos < 0; // true = липучка сверху
 
-		// Текущий математический угол карандаша (положительный вверх от оси X)
-		let deg = START_DEG;
-		if (flipProgress < 1 && lap2Progress === 0) {
-			// Виток 1: против ЧС (+15° -> +345°, что равно -15°)
-			deg = START_DEG + lap1Progress;
-		} else {
-			// Виток 2: карандаш остаётся в точке 345° (-15°) и идёт ПО ЧС (-15° -> -345°, что равно +15°)
-			const startLap2Deg = START_DEG + lap1Progress - 360; // -15°
-			deg = startLap2Deg - lap2Progress;
-		}
-
+		// Карандаш ВСЕГДА движется против часовой стрелки: угол непрерывно растёт от START_DEG
+		const deg = START_DEG + lap1Progress + lap2Progress;
 		const rad = (-deg * Math.PI) / 180;
 		const px = rx * Math.cos(rad);
 		const py = ry * Math.sin(rad);
 
 		const f1x = -cx, f1y = 0;
 		const f2x = cx, f2y = 0;
-
-		// Сторона обхвата карандаша:
-		// До переворота (flipProgress < 0.5): синяя слева (+1), красная справа (-1) -> пересечение при y > 0 (внизу)
-		// После 1-го переворота (0.5 <= flipProgress < 1.5): обхват инвертирован (-1 и +1) -> внизу (y > 0) перехлёста нет, пересечение при y < 0 (вверху)!
-		// После 2-го переворота (flipProgress >= 1.5): снова (+1 и -1) -> вверху (y < 0) перехлёста нет!
-		const sideSign = flipProgress < 0.5 ? 1 : flipProgress < 1.5 ? -1 : 1;
 
 		function getTangent(fx, fy, side) {
 			const dx = fx - px;
@@ -72,33 +58,34 @@
 			};
 		}
 
-		const blueTan = getTangent(f1x, f1y, 1 * sideSign);
-		const redTan = getTangent(f2x, f2y, -1 * sideSign);
+		// Синяя (слева, к F1) и красная (справа, к F2) ветви
+		const blueTan = getTangent(f1x, f1y, 1);
+		const redTan = getTangent(f2x, f2y, -1);
 
 		// Проверка геометрического пересечения отрезков нитей
 		let crossPoint = null;
-		const isFlippingNow =
-			(flipProgress > 0.05 && flipProgress < 0.95) ||
-			(flipProgress > 1.05 && flipProgress < 1.95);
+		const x1 = f1x, y1 = f1y, x2 = blueTan.tx, y2 = blueTan.ty;
+		const x3 = f2x, y3 = f2y, x4 = redTan.tx, y4 = redTan.ty;
+		const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
 
-		if (!isFlippingNow) {
-			const x1 = f1x, y1 = f1y, x2 = blueTan.tx, y2 = blueTan.ty;
-			const x3 = f2x, y3 = f2y, x4 = redTan.tx, y4 = redTan.ty;
-			const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
-
-			if (Math.abs(denom) > 0.001) {
-				const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / denom;
-				const u = -((x1 - x2) * (y1 - y3) - (y1 - y2) * (x1 - x3)) / denom;
-				if (t >= 0 && t <= 1 && u >= 0 && u <= 1) {
-					crossPoint = {
-						x: x1 + t * (x2 - x1),
-						y: y1 + t * (y2 - y1)
-					};
-				}
+		if (Math.abs(denom) > 0.001) {
+			const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / denom;
+			const u = -((x1 - x2) * (y1 - y3) - (y1 - y2) * (x1 - x3)) / denom;
+			if (t >= 0 && t <= 1 && u >= 0 && u <= 1) {
+				crossPoint = {
+					x: x1 + t * (x2 - x1),
+					y: y1 + t * (y2 - y1)
+				};
 			}
 		}
 
-		// Отображаемый суммарный путь карандаша (до 720° к концу 2-го витка)
+		// Какая нить лежит сверху при перехлёсте:
+		// На 1-м витке (до переворота планки) -> красная поверх синей.
+		// После 1-го переворота (0.5 <= flipProgress < 1.5):
+		// - в самом конце 1-го витка (пока карандаш ещё внизу справа, lap2Progress < 25°) перекрестие ещё не распуталось (красная сверху),
+		// - но после прохода через верхнюю дугу и нового перехлёста у левого края (lap2Progress > 150°) сверху уже СИНЯЯ нить!
+		const blueOnTop = isFlipped && lap2Progress > 90;
+
 		const totalPencilDeg = Math.round(((lap1Progress + lap2Progress) / 660) * 720);
 		const plankDeg = Math.round(flipProgress * 180);
 
@@ -113,6 +100,7 @@
 			redTan,
 			crossPoint,
 			isCrossed: crossPoint !== null,
+			blueOnTop,
 			flipCos,
 			isFlipped,
 			totalPencilDeg,
@@ -120,45 +108,29 @@
 		};
 	});
 
-	// Прочерчиваемая дуга:
-	// На этапах 1-2 рисуем след 1-го витка.
-	// На этапе 3 (при перевороте) убираем траекторию, чтобы не сбивать с толку.
-	// На этапе 4 рисуем новый след 2-го витка по часовой стрелке.
+	// Прочерчиваемая дуга текущего витка (против ЧС)
 	let drawnArc = $derived.by(() => {
-		if (flipProgress > 0 && lap2Progress === 0) return '';
+		const activeLap = lap2Progress > 0 ? lap2Progress : lap1Progress;
+		const startOffset = lap2Progress > 0 ? START_DEG + lap1Progress : START_DEG;
+		if (activeLap <= 0.5) return '';
 
-		if (flipProgress === 0) {
-			if (lap1Progress <= 0.5) return '';
-			const steps = Math.max(2, Math.ceil(lap1Progress / 3));
-			let d = '';
-			for (let i = 0; i <= steps; i++) {
-				const deg = START_DEG + (lap1Progress * i) / steps;
-				const a = (-deg * Math.PI) / 180;
-				const x = (rx * Math.cos(a)).toFixed(2);
-				const y = (ry * Math.sin(a)).toFixed(2);
-				d += i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`;
-			}
-			return d;
-		} else {
-			if (lap2Progress <= 0.5 || flipProgress > 1) return '';
-			const startLap2Deg = START_DEG + lap1Progress - 360; // -15°
-			const steps = Math.max(2, Math.ceil(lap2Progress / 3));
-			let d = '';
-			for (let i = 0; i <= steps; i++) {
-				const deg = startLap2Deg - (lap2Progress * i) / steps;
-				const a = (-deg * Math.PI) / 180;
-				const x = (rx * Math.cos(a)).toFixed(2);
-				const y = (ry * Math.sin(a)).toFixed(2);
-				d += i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`;
-			}
-			return d;
+		const steps = Math.max(2, Math.ceil(activeLap / 3));
+		let d = '';
+		for (let i = 0; i <= steps; i++) {
+			const deg = startOffset + (activeLap * i) / steps;
+			const a = (-deg * Math.PI) / 180;
+			const x = (rx * Math.cos(a)).toFixed(2);
+			const y = (ry * Math.sin(a)).toFixed(2);
+			d += i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`;
 		}
+		return d;
 	});
 
 	function stopAnim() {
 		if (animId) cancelAnimationFrame(animId);
 		animId = null;
 		isAnimating = false;
+		isLooping = false;
 	}
 
 	function resetAll() {
@@ -167,6 +139,72 @@
 		lap1Progress = 0;
 		flipProgress = 0;
 		lap2Progress = 0;
+	}
+
+	function toggleLoop() {
+		if (isLooping) {
+			stopAnim();
+			return;
+		}
+		stopAnim();
+		isLooping = true;
+		isAnimating = true;
+
+		let last = performance.now();
+		// Внутренняя фаза бесконечного цикла:
+		// 'lap1' (0..330) -> 'flip1' (0..1) -> 'lap2' (0..330) -> 'flip2' (1..2) -> сброс на новый цикл
+		let phase = 'lap1';
+		if (lap1Progress >= 330 && flipProgress < 1) phase = 'flip1';
+		else if (flipProgress >= 1 && lap2Progress < 330) phase = 'lap2';
+		else if (lap2Progress >= 330 && flipProgress < 2) phase = 'flip2';
+		else if (flipProgress >= 2) {
+			lap1Progress = 0;
+			flipProgress = 0;
+			lap2Progress = 0;
+			phase = 'lap1';
+		}
+
+		function loop(now) {
+			if (!isLooping) return;
+			const dt = Math.min((now - last) / 1000, 0.05);
+			last = now;
+
+			if (phase === 'lap1') {
+				currentStep = lap1Progress < 185 ? 1 : 2;
+				lap1Progress += dt * 95;
+				if (lap1Progress >= 330) {
+					lap1Progress = 330;
+					phase = 'flip1';
+				}
+			} else if (phase === 'flip1') {
+				currentStep = 3;
+				flipProgress += dt * 1.3;
+				if (flipProgress >= 1) {
+					flipProgress = 1;
+					phase = 'lap2';
+				}
+			} else if (phase === 'lap2') {
+				currentStep = 4;
+				lap2Progress += dt * 95;
+				if (lap2Progress >= 330) {
+					lap2Progress = 330;
+					phase = 'flip2';
+				}
+			} else if (phase === 'flip2') {
+				currentStep = 5;
+				flipProgress += dt * 1.3;
+				if (flipProgress >= 2) {
+					// Бесшовный старт следующего 720°-цикла
+					lap1Progress = 0;
+					flipProgress = 0;
+					lap2Progress = 0;
+					phase = 'lap1';
+				}
+			}
+
+			animId = requestAnimationFrame(loop);
+		}
+		animId = requestAnimationFrame(loop);
 	}
 
 	function goToStep(step) {
@@ -235,40 +273,43 @@
 <div class="z-widget">
 	<div class="z-widget-toolbar">
 		<div class="z-widget-group">
-			<button
-				class="z-widget-btn"
-				class:active={currentStep === 1}
-				onclick={() => goToStep(1)}
-			>
-				1. До перехлёста
+			<button class="z-widget-btn play-btn" class:active={isLooping} onclick={toggleLoop}>
+				{isLooping ? 'Пауза' : 'Пуск'}
 			</button>
 			<button
 				class="z-widget-btn"
-				class:active={currentStep === 2}
+				class:active={!isLooping && currentStep === 1}
+				onclick={() => goToStep(1)}
+			>
+				1. Перехлёст
+			</button>
+			<button
+				class="z-widget-btn"
+				class:active={!isLooping && currentStep === 2}
 				onclick={() => goToStep(2)}
 			>
 				2. Почти круг
 			</button>
 			<button
 				class="z-widget-btn"
-				class:active={currentStep === 3}
+				class:active={!isLooping && currentStep === 3}
 				onclick={() => goToStep(3)}
 			>
-				3. Переворот (180°)
+				3. Переворот 180°
 			</button>
 			<button
 				class="z-widget-btn"
-				class:active={currentStep === 4}
+				class:active={!isLooping && currentStep === 4}
 				onclick={() => goToStep(4)}
 			>
-				4. Виток по ЧС
+				4. 2-й виток ↺
 			</button>
 			<button
 				class="z-widget-btn"
-				class:active={currentStep === 5}
+				class:active={!isLooping && currentStep === 5}
 				onclick={() => goToStep(5)}
 			>
-				5. Возврат (360°)
+				5. Возврат 360°
 			</button>
 		</div>
 
@@ -285,10 +326,9 @@
 			viewBox="-230 -165 460 330"
 			ondblclick={resetAll}
 			role="img"
-			aria-label="Спинорный цикл: 720 градусов карандаша с разворотом направления и 360 градусов поворота планки"
+			aria-label="Непрерывное вращение против часовой стрелки на 720 градусов с двумя переворотами планки по 180 градусов"
 		>
 			<defs>
-				<!-- Косая штриховка для ленты-липучки -->
 				<pattern
 					id="velcroHatch"
 					width="6"
@@ -329,7 +369,7 @@
 				opacity="0.6"
 			/>
 
-			<!-- Активная прочерчиваемая дуга карандаша (скрывается на этапе 3, чтобы не сбивать с толку) -->
+			<!-- Прочерчиваемая дуга -->
 			{#if drawnArc}
 				<path
 					d={drawnArc}
@@ -340,34 +380,54 @@
 				/>
 			{/if}
 
-			<!-- КОГДА ПЛАНКА ЛИПУЧКОЙ ВВЕРХ:
-			     1. Нити рисуются ПОД прямоугольником планки (скрывая отрезки под ней).
-			     2. При перехлёсте в верхней полуплоскости СИНЯЯ линия проходит ПОВЕРХ КРАСНОЙ! -->
+			<!-- КОГДА ПЛАНКА ЛИПУЧКОЙ ВВЕРХ: нити рисуются ПОД планкой (участки под ней скрыты) -->
 			{#if geo.isFlipped}
-				<line
-					x1={geo.f2x}
-					y1={geo.f2y}
-					x2={geo.redTan.tx}
-					y2={geo.redTan.ty}
-					stroke="var(--w-accent-err)"
-					stroke-width="2.6"
-					stroke-linecap="round"
-				/>
-				<line
-					x1={geo.f1x}
-					y1={geo.f1y}
-					x2={geo.blueTan.tx}
-					y2={geo.blueTan.ty}
-					stroke="var(--w-accent-cold)"
-					stroke-width="2.6"
-					stroke-linecap="round"
-				/>
+				{#if geo.blueOnTop}
+					<!-- Красная снизу, СИНЯЯ ПОВЕРХ КРАСНОЙ -->
+					<line
+						x1={geo.f2x}
+						y1={geo.f2y}
+						x2={geo.redTan.tx}
+						y2={geo.redTan.ty}
+						stroke="var(--w-accent-err)"
+						stroke-width="2.6"
+						stroke-linecap="round"
+					/>
+					<line
+						x1={geo.f1x}
+						y1={geo.f1y}
+						x2={geo.blueTan.tx}
+						y2={geo.blueTan.ty}
+						stroke="var(--w-accent-cold)"
+						stroke-width="2.6"
+						stroke-linecap="round"
+					/>
+				{:else}
+					<!-- Сразу после 1-го переворота в точке 345° перекрестие ещё сохраняется (красная сверху) -->
+					<line
+						x1={geo.f1x}
+						y1={geo.f1y}
+						x2={geo.blueTan.tx}
+						y2={geo.blueTan.ty}
+						stroke="var(--w-accent-cold)"
+						stroke-width="2.6"
+						stroke-linecap="round"
+					/>
+					<line
+						x1={geo.f2x}
+						y1={geo.f2y}
+						x2={geo.redTan.tx}
+						y2={geo.redTan.ty}
+						stroke="var(--w-accent-err)"
+						stroke-width="2.6"
+						stroke-linecap="round"
+					/>
+				{/if}
 			{/if}
 
 			<!-- ПЛАНКА С ЛИПУЧКОЙ -->
 			<g transform={`translate(0, 0) scale(1, ${Math.max(0.14, Math.abs(geo.flipCos))})`}>
 				{#if !geo.isFlipped}
-					<!-- ЛИЦЕВАЯ СТОРОНА (липучка снизу) -->
 					<rect
 						x={-cx - 22}
 						y="-11"
@@ -389,7 +449,6 @@
 						/>
 					{/each}
 				{:else}
-					<!-- ИЗНАНОЧНАЯ СТОРОНА (липучка сверху — заштрихованный прямоугольник, скрывающий нити и узелки) -->
 					<rect
 						x={-cx - 22}
 						y="-11"
@@ -421,13 +480,11 @@
 				font-weight={geo.isFlipped ? '600' : '400'}
 			>
 				{geo.isFlipped
-					? 'Липучка сверху · движение по часовой стрелке ↻'
-					: 'Липучка снизу · движение против часовой стрелки ↺'}
+					? 'Липучка сверху · движение против ЧС ↺ (2-й такт)'
+					: 'Липучка снизу · движение против ЧС ↺ (1-й такт)'}
 			</text>
 
-			<!-- КОГДА ПЛАНКА ЛИПУЧКОЙ ВНИЗ:
-			     1. Нити рисуются ПОВЕРХ планки (до отверстий).
-			     2. При перехлёсте в нижней полуплоскости КРАСНАЯ линия проходит ПОВЕРХ СИНЕЙ! -->
+			<!-- КОГДА ПЛАНКА ЛИПУЧКОЙ ВНИЗ: нити рисуются ПОВЕРХ планки (до отверстий) -->
 			{#if !geo.isFlipped}
 				<line
 					x1={geo.f1x}
@@ -470,7 +527,7 @@
 					<circle
 						r="8"
 						fill="none"
-						stroke={geo.isFlipped ? 'var(--w-accent-cold)' : 'var(--w-accent-err)'}
+						stroke={geo.blueOnTop ? 'var(--w-accent-cold)' : 'var(--w-accent-err)'}
 						stroke-width="1.5"
 						stroke-dasharray="2 2"
 					/>
@@ -478,11 +535,11 @@
 						x="12"
 						y="4"
 						text-anchor="start"
-						fill={geo.isFlipped ? 'var(--w-accent-cold)' : 'var(--w-accent-err)'}
+						fill={geo.blueOnTop ? 'var(--w-accent-cold)' : 'var(--w-accent-err)'}
 						font-size="10.5"
 						font-weight="700"
 					>
-						{geo.isFlipped ? 'Синяя поверх красной!' : 'Красная поверх синей!'}
+						{geo.blueOnTop ? 'Синяя поверх красной!' : 'Красная поверх синей!'}
 					</text>
 				</g>
 			{/if}
@@ -499,17 +556,17 @@
 	<div class="z-widget-footer">
 		<span>
 			{#if currentStep === 0}
-				<b>Исходное положение:</b> карандаш у правого торца сверху, планка липучкой вниз. Пройдите этапы 1 → 5.
+				<b>Исходное положение:</b> старт у правого торца, планка липучкой вниз. Нажмите «Пуск» или пройдите этапы 1 → 5.
 			{:else if currentStep === 1}
-				<b>Этап 1 (против ЧС, до перехлёста):</b> карандаш прошёл верхнюю дугу и вошёл в нижнюю полуплоскость — начинается нахлёст.
+				<b>Этап 1 (первый перехлёст):</b> миновав левый край, красная нить нахлёстывается поверх синей.
 			{:else if currentStep === 2}
-				<b>Этап 2 (почти полный круг):</b> карандаш внизу справа (чуть не доходя до 360°), красная нить лежит поверх синей.
+				<b>Этап 2 (почти круг):</b> красная ветвь остаётся поверх синей до самого завершения 1-го витка.
 			{:else if currentStep === 3}
-				<b>Этап 3 (переворот планки на 180°):</b> карандаш остался снизу, липучка повернулась к нам, перехлёст исчез!
+				<b>Этап 3 (переворот на 180°):</b> планка повернулась липучкой вверх, перекрестие в этой точке ещё сохраняется.
 			{:else if currentStep === 4}
-				<b>Этап 4 (виток по часовой стрелке):</b> карандаш пошёл вниз и налево, в верхней половине <b>синяя нить</b> прошла поверх красной и вернулась к правому краю.
+				<b>Этап 4 (2-й виток против ЧС):</b> в верхней половине нити распрямились без пересечения, а у левого края <b>синяя нить</b> легла поверх красной!
 			{:else if currentStep === 5}
-				<b style="color: var(--w-accent);">Этап 5 (второй переворот, 360°):</b> планка повернулась в ту же сторону ещё на 180° (липучкой вниз), распутав перехлёст!
+				<b style="color: var(--w-accent);">Этап 5 (второй переворот, 360°):</b> планка вернулась липучкой вниз (360° за 720° пути карандаша).
 			{/if}
 		</span>
 	</div>
