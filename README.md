@@ -53,6 +53,7 @@
 * [Выкупить за бусики](https://yababay.github.io/zateyki/busiki/)
 * [Практикующие эллипсы](https://yababay.github.io/zateyki/ellipses-in-practice/)
 * [Янтарь и гвозди](https://yababay.github.io/zateyki/yantar-i-gvozdy/)
+* [Оседлавший электрон](https://yababay.github.io/zateyki/osedlav-electron/)
 
 ### Краткая история логики:
 
