@@ -12,23 +12,29 @@
 	const CENTER_X = 320;
 	const C_SPEED = 180;
 
-	const protonIds = Array.of(7, 9, 11, 13, 15, 17, 19, 21);
-	const electronIds = Array.of(8, 10, 12, 14, 16, 18, 20, 22);
+	const protonIds = Array.of(1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25);
+	const electronIds = Array.of(2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22);
 
 	let vPx = $derived(beta * C_SPEED);
 	let protonStep = $derived(frame === 'lab' ? BASE_STEP : BASE_STEP / gamma);
 	let electronStep = $derived(frame === 'lab' ? BASE_STEP : BASE_STEP * gamma);
 
+	// Полная дистанция, которую проплывает лента до плавного зацикливания (6 шагов: от № 14 до № 2)
+	const LOOP_STEPS = 6;
+	let loopDistance = $derived(LOOP_STEPS * BASE_STEP);
+
 	let protons = $derived.by(() => {
-		const shift = frame === 'lab' ? 0 : (-vPx * time) % protonStep;
+		const rawShift = frame === 'lab' ? 0 : -vPx * time;
+		const shift = frame === 'lab' ? 0 : rawShift % (LOOP_STEPS * protonStep);
 		return protonIds.map((id, idx) => ({
 			id,
-			x: CENTER_X + (idx - 3.5) * protonStep + shift
+			x: CENTER_X + (idx - 6.0) * protonStep + shift
 		}));
 	});
 
 	let electrons = $derived.by(() => {
-		const shift = frame === 'lab' ? (vPx * time) % electronStep : 0;
+		const rawShift = frame === 'lab' ? vPx * time : 0;
+		const shift = frame === 'lab' ? rawShift % loopDistance : 0;
 		const anchorX = CENTER_X - BASE_STEP / 2;
 		return electronIds.map((id) => ({
 			id,
@@ -48,7 +54,8 @@
 			const totalT = t1 + t2;
 			const cycleTime = time % totalT;
 
-			const el14X = CENTER_X - BASE_STEP / 2 + ((vPx * time) % electronStep);
+			const shift = (vPx * time) % loopDistance;
+			const el14X = CENTER_X - BASE_STEP / 2 + shift;
 			const el12X = el14X - electronStep;
 
 			const photonX =
