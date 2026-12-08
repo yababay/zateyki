@@ -15,7 +15,7 @@
 </script>
 
 {#if pinup}
-    <img src={pinup} alt={title}>
+    <img src={pinup} alt={title} class="mb-5" />
 {/if}
 
 <svelte:head>

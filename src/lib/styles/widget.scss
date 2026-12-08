@@ -199,3 +199,9 @@
 		height: 85px;
 	}
 }
+
+input[type='range'] {
+	accent-color: var(--w-accent);
+	width: 110px;
+	cursor: pointer;
+}

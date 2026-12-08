@@ -54,6 +54,7 @@
 * [Практикующие эллипсы](https://yababay.github.io/zateyki/ellipses-in-practice/)
 * [Янтарь и гвозди](https://yababay.github.io/zateyki/yantar-i-gvozdy/)
 * [Оседлавший электрон](https://yababay.github.io/zateyki/osedlav-electron/)
+* [Питательный позитронный супчик](https://yababay.github.io/zateyki/pozitronniy-supchik/)
 
 ### Краткая история логики:
 

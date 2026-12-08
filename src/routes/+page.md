@@ -54,6 +54,7 @@
 * [Практикующие эллипсы](ellipses-in-practice/)
 * [Янтарь и гвозди](yantar-i-gvozdy/)
 * [Оседлавший электрон](osedlav-electron/)
+* [Питательный позитронный супчик](pozitronniy-supchik/)
 
 ### Краткая история логики:
 
