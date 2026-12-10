@@ -55,6 +55,8 @@
 * [Янтарь и гвозди](yantar-i-gvozdy/)
 * [Оседлавший электрон](osedlav-electron/)
 * [Питательный позитронный супчик](pozitronniy-supchik/)
+* [Квадратные штаны электрона](kvadratnye-shtany-fotona/)
+* [Боцман Больцман](boltzmann/)
 
 ### Краткая история логики:
 

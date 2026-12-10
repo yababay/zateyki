@@ -55,6 +55,8 @@
 * [Янтарь и гвозди](https://yababay.github.io/zateyki/yantar-i-gvozdy/)
 * [Оседлавший электрон](https://yababay.github.io/zateyki/osedlav-electron/)
 * [Питательный позитронный супчик](https://yababay.github.io/zateyki/pozitronniy-supchik/)
+* [Квадратные штаны электрона](https://yababay.github.io/zateyki/kvadratnye-shtany-fotona/)
+* [Боцман Больцман](https://yababay.github.io/zateyki/boltzmann/)
 
 ### Краткая история логики:
 
