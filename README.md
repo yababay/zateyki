@@ -55,7 +55,7 @@
 * [Янтарь и гвозди](https://yababay.github.io/zateyki/yantar-i-gvozdy/)
 * [Оседлавший электрон](https://yababay.github.io/zateyki/osedlav-electron/)
 * [Питательный позитронный супчик](https://yababay.github.io/zateyki/pozitronniy-supchik/)
-* [Квадратные штаны электрона](https://yababay.github.io/zateyki/kvadratnye-shtany-fotona/)
+* [Квадратные штаны фотона](https://yababay.github.io/zateyki/kvadratnye-shtany-fotona/)
 * [Боцман Больцман](https://yababay.github.io/zateyki/boltzmann/)
 
 ### Краткая история логики:
@@ -99,6 +99,16 @@
 * [По следам Рислинга](https://yababay.github.io/zateyki/po-sledam-rislinga/)
 * [Крица и корица](https://yababay.github.io/zateyki/krica-i-korica/)
 * [Зерновой триллер](https://yababay.github.io/zateyki/zernovoj-triller-dlinoj-v-1000-let/)
+
+## Материализм и эмпириогопницизм
+
+<!--* [История Жореса Алфёрова, который любил СССР, да продал видеомагнитофон](https://yababay.github.io/zateyki/mie-alferov/)
+* [Рецензия, запоздавшая на 116 лет (часть 2/)](https://yababay.github.io/zateyki/mie-review-116-1/)
+* [Рецензия, запоздавшая на 116 лет (часть 1/)](https://yababay.github.io/zateyki/mie-review-116/)
+* [Чморить Богданова и Маха](https://yababay.github.io/zateyki/mie-chmorit/)
+* [Чингачгукствующий материализм](https://yababay.github.io/zateyki/mie-militancy/)
+* [Развешивание ярлыков как высшая стадия полоскания грязного белья](https://yababay.github.io/zateyki/mie-labeling/)-->
+* [Маэстро раскудрявого инсульта](https://yababay.github.io/zateyki/mie-insults/)
 
 <!--
 
@@ -201,13 +211,6 @@
 * [Социал-лунатизм](https://yababay.github.io/zateyki/social-lunatizm/)
 * [Индустриализация по-маньчжоугойски](https://yababay.github.io/zateyki/industr-mang/)
 * [Ленин и Youtube](https://yababay.github.io/zateyki/lenin-i-youtube/)
-* [История Жореса Алфёрова, который любил СССР, да продал видеомагнитофон](https://yababay.github.io/zateyki/mie-alferov/)
-* [Рецензия, запоздавшая на 116 лет (часть 2/)](https://yababay.github.io/zateyki/mie-review-116-1)
-* [Рецензия, запоздавшая на 116 лет (часть 1/)](https://yababay.github.io/zateyki/mie-review-116)
-* [Чморить Богданова и Маха](https://yababay.github.io/zateyki/mie-chmorit/)
-* [Чингачгукствующий материализм](https://yababay.github.io/zateyki/mie-militancy/)
-* [Развешивание ярлыков как высшая стадия полоскания грязного белья](https://yababay.github.io/zateyki/mie-labeling/)
-* [Маэстро раскудрявого инсульта](https://yababay.github.io/zateyki/mie-insults/)
 * [Ленин Шрёденгера](https://yababay.github.io/zateyki/shredinger/)
 * [Маховик отсталости](https://yababay.github.io/zateyki/mahovik/)
 * [Моя любимая поэтэсса](https://yababay.github.io/zateyki/poetessa/)
