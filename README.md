@@ -57,6 +57,7 @@
 * [Питательный позитронный супчик](https://yababay.github.io/zateyki/pozitronniy-supchik/)
 * [Квадратные штаны фотона](https://yababay.github.io/zateyki/kvadratnye-shtany-fotona/)
 * [Горемычный боцман Больцман](https://yababay.github.io/zateyki/boltzmann/)
+* [Почём фунт Стирлинга](https://yababay.github.io/zateyki/stirling/)
 
 ### Краткая история логики:
 
