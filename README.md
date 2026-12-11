@@ -56,7 +56,7 @@
 * [Оседлавший электрон](https://yababay.github.io/zateyki/osedlav-electron/)
 * [Питательный позитронный супчик](https://yababay.github.io/zateyki/pozitronniy-supchik/)
 * [Квадратные штаны фотона](https://yababay.github.io/zateyki/kvadratnye-shtany-fotona/)
-* [Боцман Больцман](https://yababay.github.io/zateyki/boltzmann/)
+* [Горемычный боцман Больцман](https://yababay.github.io/zateyki/boltzmann/)
 
 ### Краткая история логики:
 
