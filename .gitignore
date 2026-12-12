@@ -100,3 +100,7 @@ design/
 !/src/routes/boltzmann/
 !/src/routes/mie-insults/
 !/src/routes/stirling/
+!/src/routes/clapeyron/
+!/src/routes/clapeyron/
+!/src/routes/feynman-past-future/
+!/src/routes/feynman-probability/

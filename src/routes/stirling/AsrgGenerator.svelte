@@ -1,5 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
+	import '#lib/styles/widget.scss';
 
 	let phase = $state(0); // Фаза колебаний 0..2π
 	let playing = $state(true);

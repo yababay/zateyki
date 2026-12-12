@@ -10,6 +10,7 @@
 	"scripts": {
 		"bro": "BROWSER=firefox vite dev --open",
 		"dev": "vite dev",
+		"longread": "./scripts/longread.sh",
 		"img": "./scripts/optimize-images.sh",
 		"build": "vite build",
 		"readme": "./scripts/sync-readme.sh",

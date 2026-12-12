@@ -1,5 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
+	import '#lib/styles/widget.scss';
 
 	let angle = $state(0); // Угол поворота маховика (0..360°)
 	let playing = $state(true);

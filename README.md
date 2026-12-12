@@ -58,6 +58,7 @@
 * [Квадратные штаны фотона](https://yababay.github.io/zateyki/kvadratnye-shtany-fotona/)
 * [Горемычный боцман Больцман](https://yababay.github.io/zateyki/boltzmann/)
 * [Почём фунт Стирлинга](https://yababay.github.io/zateyki/stirling/)
+* [Болеро Клапейрона](https://yababay.github.io/zateyki/clapeyron/)
 
 ### Краткая история логики:
 
@@ -416,3 +417,8 @@
 ### Тексты других авторов
 
 * [Художники венецианского Возрождения](https://yababay.github.io/zateyki/venice-renaissance/)
+
+#### Pичард Фейнман. Характер физических законов
+
+* [Лекция 5. Различие прошлого и будущего](https://yababay.github.io/zateyki/feynman-past-future/)
+* [Лекция 6. Вероятность и неопределённость — Квантовомеханический взгляд на природу](https://yababay.github.io/zateyki/feynman-probability/)
