@@ -1,5 +1,5 @@
 <script>
-    let { author = '', width = 25, breaks = true, children } = $props();
+    let { author = '', width = 40, breaks = true, children } = $props();
 </script>
 
 <div class="epigraph">

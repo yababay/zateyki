@@ -59,6 +59,7 @@
 * [Горемычный боцман Больцман](https://yababay.github.io/zateyki/boltzmann/)
 * [Почём фунт Стирлинга](https://yababay.github.io/zateyki/stirling/)
 * [Болеро Клапейрона](https://yababay.github.io/zateyki/clapeyron/)
+* [Тайна пинкфлойдовской обложки](https://yababay.github.io/zateyki/pink-floyd-prism/)
 
 ### Краткая история логики:
 
@@ -420,5 +421,10 @@
 
 #### Pичард Фейнман. Характер физических законов
 
+* [Лекция 1. Закон тяготения](https://yababay.github.io/zateyki/feynman-gravity/)
+* [Лекция 2. Связь математики с физикой](https://yababay.github.io/zateyki/feynman-math/)
+* [Лекция 3. Великие законы сохранения](https://yababay.github.io/zateyki/feynman-conservation/)
+* [Лекция 4. Симметрия физических законов](https://yababay.github.io/zateyki/feynman-symmetry/)
 * [Лекция 5. Различие прошлого и будущего](https://yababay.github.io/zateyki/feynman-past-future/)
-* [Лекция 6. Вероятность и неопределённость — Квантовомеханический взгляд на природу](https://yababay.github.io/zateyki/feynman-probability/)
+* [Лекция 6. Вероятность и неопределённость](https://yababay.github.io/zateyki/feynman-probability/)
+* [Лекция 7. В поисках новых законов](https://yababay.github.io/zateyki/feynman-new-laws-of-physics/)

@@ -15,3 +15,5 @@ cat src/routes/_templates/+page.md > "$ROUTE/+page.md"
 cat src/routes/_templates/svelte.md >> "$ROUTE/+page.md"
 touch "$ROUTE/pinup.webp"
 echo "!/$ROUTE/" >> .gitignore
+gnome-text-editor "$ROUTE/+page.md" &
+
