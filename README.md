@@ -60,6 +60,7 @@
 * [Почём фунт Стирлинга](https://yababay.github.io/zateyki/stirling/)
 * [Болеро Клапейрона](https://yababay.github.io/zateyki/clapeyron/)
 * [Тайна пинкфлойдовской обложки](https://yababay.github.io/zateyki/pink-floyd-prism/)
+* [Маэстро сопелок, пыхтелок и крутилок](https://yababay.github.io/zateyki/de-laval-nozzle/)
 
 ### Краткая история логики:
 
