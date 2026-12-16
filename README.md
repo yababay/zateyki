@@ -61,6 +61,7 @@
 * [Болеро Клапейрона](https://yababay.github.io/zateyki/clapeyron/)
 * [Тайна пинкфлойдовской обложки](https://yababay.github.io/zateyki/pink-floyd-prism/)
 * [Маэстро сопелок, пыхтелок и крутилок](https://yababay.github.io/zateyki/de-laval-nozzle/)
+* [Как посчитать мелочь](https://yababay.github.io/zateyki/./liouville-boltzmann-planck/)
 
 ### Краткая история логики:
 
