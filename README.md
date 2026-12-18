@@ -63,6 +63,7 @@
 * [Маэстро сопелок, пыхтелок и крутилок](https://yababay.github.io/zateyki/de-laval-nozzle/)
 * [Как посчитать мелочь](https://yababay.github.io/zateyki/./liouville-boltzmann-planck/)
 * [Волновой дворянин](https://yababay.github.io/zateyki/de-broglie-historian/)
+* [Термодинамический тетрис](https://yababay.github.io/zateyki/thermodynamic-tetris/)
 
 ### Краткая история логики:
 

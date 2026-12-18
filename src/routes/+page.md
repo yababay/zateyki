@@ -63,6 +63,7 @@
 * [Маэстро сопелок, пыхтелок и крутилок](de-laval-nozzle/)
 * [Как посчитать мелочь](./liouville-boltzmann-planck/)
 * [Волновой дворянин](de-broglie-historian/)
+* [Термодинамический тетрис](thermodynamic-tetris/)
 
 ### Краткая история логики:
 
