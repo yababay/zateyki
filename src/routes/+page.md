@@ -64,6 +64,7 @@
 * [Как посчитать мелочь](./liouville-boltzmann-planck/)
 * [Волновой дворянин](de-broglie-historian/)
 * [Термодинамический тетрис](thermodynamic-tetris/)
+* [Музыкальные кванты](./musicalniy-quant/)
 
 ### Краткая история логики:
 
