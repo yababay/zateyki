@@ -64,7 +64,8 @@
 * [Как посчитать мелочь](https://yababay.github.io/zateyki/./liouville-boltzmann-planck/)
 * [Волновой дворянин](https://yababay.github.io/zateyki/de-broglie-historian/)
 * [Термодинамический тетрис](https://yababay.github.io/zateyki/thermodynamic-tetris/)
-* [Музыкальные кванты](https://yababay.github.io/zateyki/./musicalniy-quant/)
+* [Квантовые гусли](https://yababay.github.io/zateyki/./musicalniy-quant/)
+* [Камертон Гамильтона](https://yababay.github.io/zateyki/./gamiltonian/)
 
 ### Краткая история логики:
 
