@@ -66,6 +66,8 @@
 * [Термодинамический тетрис](thermodynamic-tetris/)
 * [Квантовые гусли](./musicalniy-quant/)
 * [Камертон Гамильтона](./gamiltonian/)
+* [Как дышит интеграл](./kak-dyshit-integral/)
+* [Интегралы из Диканьки](./soloha-i-ogurtsy/)
 
 ### Краткая история логики:
 

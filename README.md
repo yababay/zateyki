@@ -66,6 +66,8 @@
 * [Термодинамический тетрис](https://yababay.github.io/zateyki/thermodynamic-tetris/)
 * [Квантовые гусли](https://yababay.github.io/zateyki/./musicalniy-quant/)
 * [Камертон Гамильтона](https://yababay.github.io/zateyki/./gamiltonian/)
+* [Как дышит интеграл](https://yababay.github.io/zateyki/./kak-dyshit-integral/)
+* [Интегралы из Диканьки](https://yababay.github.io/zateyki/./soloha-i-ogurtsy/)
 
 ### Краткая история логики:
 
