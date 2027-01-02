@@ -68,6 +68,8 @@
 * [Камертон Гамильтона](https://yababay.github.io/zateyki/./gamiltonian/)
 * [Как дышит интеграл](https://yababay.github.io/zateyki/./kak-dyshit-integral/)
 * [Интегралы из Диканьки](https://yababay.github.io/zateyki/./soloha-i-ogurtsy/)
+* [Фурор и фурии Фурье](https://yababay.github.io/zateyki/./fourier-series/)
+
 
 ### Краткая история логики:
 
@@ -422,6 +424,10 @@
 * [В котельной](https://yababay.github.io/zateyki/articles/steamshop)
 
 -->
+
+## Автобиографические записки
+
+* [Фазенда](https://yababay.github.io/zateyki/fazenda/)
 
 ### Тексты других авторов
 
